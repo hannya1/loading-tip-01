@@ -13,8 +13,8 @@ if (!TIP.trim()) {
 if (TIP !== TIP.trim()) {
   throw new Error('Tip must not start or end with whitespace.');
 }
-if (/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/u.test(TIP)) {
-  throw new Error('Tip must not contain control characters or line breaks.');
+if (/[^\x20-\x7e]/u.test(TIP)) {
+  throw new Error('Tip must contain printable ASCII characters only (U+0020 through U+007E).');
 }
 if (!/^[^.!?]+[.!?]$/u.test(TIP)) {
   throw new Error('Tip must have exactly one sentence-ending punctuation mark, at the end.');
